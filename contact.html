@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Innovation Tech - Contact</title>
+		<link
+			rel="stylesheet"
+			href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+		/>
+		<style>
+			/* Base Styles */
+			* {
+				margin: 0;
+				padding: 0;
+				box-sizing: border-box;
+				font-family: "Poppins", sans-serif;
+			}
+
+			:root {
+				--primary-color: #3a86ff;
+				--secondary-color: #ff006e;
+				--accent-color: #8338ec;
+				--light-color: #f8f9fa;
+				--dark-color: #212529;
+				--transition: all 0.4s ease;
+			}
+
+			html {
+				scroll-behavior: smooth;
+			}
+
+			body {
+				line-height: 1.6;
+				color: #333;
+				background-color: #f9f9f9;
+				overflow-x: hidden;
+			}
+
+			.container {
+				width: 90%;
+				max-width: 1200px;
+				margin: 0 auto;
+				padding: 0 15px;
+			}
+
+			/* Header Styles */
+			header {
+				background-color: white;
+				box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+				position: fixed;
+				width: 100%;
+				top: 0;
+				z-index: 1000;
+			}
+
+			.navbar {
+				display: flex;
+				justify-content: space-between;
+				align-items: center;
+				padding: 20px 0;
+			}
+
+			.logo {
+				font-size: 24px;
+				font-weight: 700;
+				color: var(--primary-color);
+				text-decoration: none;
+			}
+
+			.logo span {
+				color: var(--secondary-color);
+			}
+
+			.nav-links {
+				display: flex;
+				list-style: none;
+			}
+
+			.nav-links li {
+				margin-left: 30px;
+			}
+
+			.nav-links a {
+				text-decoration: none;
+				color: var(--dark-color);
+				font-weight: 500;
+				position: relative;
+				padding: 5px 0;
+				transition: var(--transition);
+			}
+
+			/* Unique Hover Effect 1 for Navigation */
+			.nav-links a::after {
+				content: "";
+				position: absolute;
+				width: 0;
+				height: 2px;
+				bottom: 0;
+				left: 0;
+				background-color: var(--primary-color);
+				transition: var(--transition);
+			}
+
+			.nav-links a:hover::after {
+				width: 100%;
+			}
+
+			.nav-links a:hover {
+				color: var(--primary-color);
+			}
+
+			.hamburger {
+				display: none;
+				cursor: pointer;
+			}
+
+			.bar {
+				display: block;
+				width: 25px;
+				height: 3px;
+				margin: 5px auto;
+				background-color: var(--dark-color);
+				transition: var(--transition);
+			}
+
+			/* Page Title Section */
+			.page-title {
+				padding: 150px 0 80px;
+				text-align: center;
+				background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+			}
+
+			.page-title h1 {
+				font-size: 3rem;
+				margin-bottom: 20px;
+				color: var(--dark-color);
+			}
+
+			.breadcrumb {
+				display: flex;
+				justify-content: center;
+				list-style: none;
+			}
+
+			.breadcrumb li {
+				margin: 0 10px;
+				font-size: 1.1rem;
+			}
+
+			.breadcrumb li a {
+				color: var(--primary-color);
+				text-decoration: none;
+			}
+
+			.breadcrumb li:not(:last-child)::after {
+				content: "/";
+				margin-left: 20px;
+				color: #777;
+			}
+
+			.breadcrumb li:last-child {
+				color: var(--secondary-color);
+			}
+
+			.btn {
+				display: inline-block;
+				padding: 12px 30px;
+				background-color: var(--primary-color);
+				color: white;
+				border: none;
+				border-radius: 5px;
+				text-decoration: none;
+				font-weight: 600;
+				transition: var(--transition);
+				cursor: pointer;
+			}
+
+			/* Unique Hover Effect 2 for Buttons */
+			.btn {
+				background-image: linear-gradient(
+					to right,
+					var(--primary-color) 0%,
+					var(--accent-color) 100%
+				);
+				background-size: 200% 100%;
+				background-position: right bottom;
+				transition: background-position 0.5s ease;
+			}
+
+			.btn:hover {
+				background-position: left bottom;
+				transform: translateY(-3px);
+				box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+			}
+
+			/* Contact Section */
+			.contact {
+				padding: 100px 0;
+				background-color: white;
+			}
+
+			.section-title {
+				text-align: center;
+				margin-bottom: 60px;
+			}
+
+			.section-title h2 {
+				font-size: 2.5rem;
+				color: var(--dark-color);
+				position: relative;
+				display: inline-block;
+				padding-bottom: 15px;
+			}
+
+			.section-title h2::after {
+				content: "";
+				position: absolute;
+				width: 60px;
+				height: 3px;
+				background: var(--primary-color);
+				bottom: 0;
+				left: 50%;
+				transform: translateX(-50%);
+			}
+
+			.contact-grid {
+				display: grid;
+				grid-template-columns: 1fr 1fr;
+				gap: 50px;
+			}
+
+			.contact-info {
+				display: flex;
+				flex-direction: column;
+			}
+
+			.contact-detail {
+				display: flex;
+				align-items: flex-start;
+				margin-bottom: 30px;
+				padding: 20px;
+				border-radius: 10px;
+				background-color: #f9f9f9;
+				transition: var(--transition);
+			}
+
+			/* Unique Hover Effect for Contact Details */
+			.contact-detail:hover {
+				transform: translateX(10px);
+				box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+			}
+
+			.contact-icon {
+				font-size: 24px;
+				color: var(--primary-color);
+				margin-right: 15px;
+				min-width: 30px;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				width: 50px;
+				height: 50px;
+				background: rgba(58, 134, 255, 0.1);
+				border-radius: 50%;
+			}
+
+			.contact-text h3 {
+				margin-bottom: 5px;
+				font-size: 1.2rem;
+			}
+
+			.contact-form {
+				background: #f9f9f9;
+				padding: 30px;
+				border-radius: 10px;
+				box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+			}
+
+			.form-group {
+				margin-bottom: 20px;
+			}
+
+			.form-group label {
+				display: block;
+				margin-bottom: 5px;
+				font-weight: 500;
+			}
+
+			.form-control {
+				width: 100%;
+				padding: 12px 15px;
+				border: 1px solid #ddd;
+				border-radius: 5px;
+				font-size: 16px;
+				transition: var(--transition);
+			}
+
+			.form-control:focus {
+				border-color: var(--primary-color);
+				outline: none;
+				box-shadow: 0 0 0 3px rgba(58, 134, 255, 0.2);
+			}
+
+			textarea.form-control {
+				min-height: 150px;
+				resize: vertical;
+			}
+
+			/* Map Section */
+			.map-section {
+				padding: 80px 0;
+				background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+			}
+
+			.map-container {
+				border-radius: 10px;
+				overflow: hidden;
+				box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+				height: 400px;
+			}
+
+			.map-container iframe {
+				width: 100%;
+				height: 100%;
+				border: none;
+			}
+
+			/* FAQ Section */
+			.faq {
+				padding: 100px 0;
+				background-color: white;
+			}
+
+			.accordion {
+				margin-top: 40px;
+			}
+
+			.accordion-item {
+				margin-bottom: 20px;
+				border-radius: 10px;
+				overflow: hidden;
+				box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+			}
+
+			.accordion-header {
+				background-color: #f9f9f9;
+				padding: 20px;
+				cursor: pointer;
+				display: flex;
+				justify-content: space-between;
+				align-items: center;
+				font-weight: 600;
+				transition: var(--transition);
+			}
+
+			.accordion-header:hover {
+				background-color: #f0f0f0;
+			}
+
+			.accordion-header i {
+				transition: var(--transition);
+			}
+
+			.accordion-content {
+				padding: 0 20px;
+				max-height: 0;
+				overflow: hidden;
+				transition: max-height 0.3s ease, padding 0.3s ease;
+			}
+
+			.accordion-item.active .accordion-content {
+				max-height: 300px;
+				padding: 20px;
+			}
+
+			.accordion-item.active .accordion-header i {
+				transform: rotate(180deg);
+			}
+
+			/* Footer */
+			footer {
+				background-color: var(--dark-color);
+				color: white;
+				padding: 60px 0 30px;
+			}
+
+			.footer-content {
+				display: grid;
+				grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+				gap: 40px;
+				margin-bottom: 40px;
+			}
+
+			.footer-section h3 {
+				font-size: 1.5rem;
+				margin-bottom: 20px;
+				position: relative;
+				padding-bottom: 10px;
+			}
+
+			.footer-section h3::after {
+				content: "";
+				position: absolute;
+				width: 40px;
+				height: 2px;
+				background: var(--primary-color);
+				bottom: 0;
+				left: 0;
+			}
+
+			.footer-links {
+				list-style: none;
+			}
+
+			.footer-links li {
+				margin-bottom: 10px;
+			}
+
+			.footer-links a {
+				color: #ccc;
+				text-decoration: none;
+				transition: var(--transition);
+			}
+
+			/* Unique Hover Effect 6 for Footer Links */
+			.footer-links a {
+				display: inline-block;
+				position: relative;
+			}
+
+			.footer-links a::before {
+				content: "→";
+				position: absolute;
+				left: -20px;
+				opacity: 0;
+				transition: var(--transition);
+			}
+
+			.footer-links a:hover {
+				color: white;
+				padding-left: 20px;
+			}
+
+			.footer-links a:hover::before {
+				opacity: 1;
+				left: 0;
+			}
+
+			.social-links {
+				display: flex;
+				gap: 15px;
+				margin-top: 20px;
+			}
+
+			.social-links a {
+				display: inline-flex;
+				align-items: center;
+				justify-content: center;
+				width: 40px;
+				height: 40px;
+				background-color: rgba(255, 255, 255, 0.1);
+				color: white;
+				border-radius: 50%;
+				text-decoration: none;
+				transition: var(--transition);
+			}
+
+			/* Unique Hover Effect 7 for Social Icons */
+			.social-links a:hover {
+				background-color: var(--primary-color);
+				transform: translateY(-3px);
+			}
+
+			.footer-bottom {
+				text-align: center;
+				padding-top: 30px;
+				border-top: 1px solid #444;
+			}
+
+			/* Scroll Animation Classes */
+			.hidden {
+				opacity: 0;
+				transform: translateY(50px);
+				transition: all 1s;
+			}
+
+			.show {
+				opacity: 1;
+				transform: translateY(0);
+			}
+
+			/* Form Status Message */
+			.form-status {
+				padding: 15px;
+				margin: 20px 0;
+				border-radius: 5px;
+				display: none;
+			}
+
+			.form-status.success {
+				background-color: #d4edda;
+				color: #155724;
+				display: block;
+			}
+
+			.form-status.error {
+				background-color: #f8d7da;
+				color: #721c24;
+				display: block;
+			}
+
+			/* Responsive Design */
+			@media (max-width: 968px) {
+				.contact-grid {
+					grid-template-columns: 1fr;
+				}
+			}
+
+			@media (max-width: 768px) {
+				.hamburger {
+					display: block;
+				}
+
+				.hamburger.active .bar:nth-child(2) {
+					opacity: 0;
+				}
+
+				.hamburger.active .bar:nth-child(1) {
+					transform: translateY(8px) rotate(45deg);
+				}
+
+				.hamburger.active .bar:nth-child(3) {
+					transform: translateY(-8px) rotate(-45deg);
+				}
+
+				.nav-links {
+					position: fixed;
+					left: -100%;
+					top: 70px;
+					gap: 0;
+					flex-direction: column;
+					background-color: white;
+					width: 100%;
+					text-align: center;
+					transition: 0.3s;
+					box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+					padding: 20px 0;
+				}
+
+				.nav-links.active {
+					left: 0;
+				}
+
+				.nav-links li {
+					margin: 15px 0;
+				}
+
+				.page-title h1 {
+					font-size: 2.2rem;
+				}
+
+				.section-title h2 {
+					font-size: 2rem;
+				}
+			}
+		</style>
+	</head>
+	<body>
+		<!-- Header Section -->
+		<header>
+			<div class="container">
+				<nav class="navbar">
+					<a href="index.html" class="logo">Innovation  <span>Tech</span></a>
+					<ul class="nav-links">
+						<li><a href="index.html">Home</a></li>
+						<li><a href="about.html">About</a></li>
+						<li><a href="services.html">Services</a></li>
+						<li>
+							<a href="contact.html" class="active" style="color: #3a86ff"
+								>Contact</a
+							>
+						</li>
+					</ul>
+					<div class="hamburger">
+						<span class="bar"></span>
+						<span class="bar"></span>
+						<span class="bar"></span>
+					</div>
+				</nav>
+			</div>
+		</header>
+
+		<!-- Page Title Section -->
+		<section class="page-title">
+			<div class="container">
+				<h1 class="hidden">Contact Us</h1>
+				<ul class="breadcrumb hidden">
+					<li><a href="index.html">Home</a></li>
+					<li>Contact</li>
+				</ul>
+			</div>
+		</section>
+
+		<!-- Contact Section -->
+		<section class="contact">
+			<div class="container">
+				<div class="section-title hidden">
+					<h2>Get In Touch</h2>
+					<p>
+						We'd love to hear from you. Reach out to us with any questions or
+						inquiries.
+					</p>
+				</div>
+				<div class="contact-grid">
+					<div class="contact-info">
+						<div class="contact-detail hidden">
+							<div class="contact-icon">
+								<i class="fas fa-map-marker-alt"></i>
+							</div>
+							<div class="contact-text">
+								<h3>Location</h3>
+								<p>
+									Avani Icon, 208, cross Road, near Hari Darshan, opp. Shalby
+									Hospital, Vasant Vihar 2, Nava Naroda, Ahmedabad, Gujarat
+									382330
+								</p>
+							</div>
+						</div>
+						<div class="contact-detail hidden">
+							<div class="contact-icon">
+								<i class="fas fa-phone"></i>
+							</div>
+							<div class="contact-text">
+								<h3>Phone</h3>
+								<p>+91 4564327895</p>
+								<p>+91 8200267540</p>
+							</div>
+						</div>
+						<div class="contact-detail hidden">
+							<div class="contact-icon">
+								<i class="fas fa-envelope"></i>
+							</div>
+							<div class="contact-text">
+								<h3>Email</h3>
+								<p>info@markhonest.com</p>
+								<p>support@markhonest.com</p>
+							</div>
+						</div>
+						<div class="contact-detail hidden">
+							<div class="contact-icon">
+								<i class="fas fa-clock"></i>
+							</div>
+							<div class="contact-text">
+								<h3>Business Hours</h3>
+								<p>
+									Monday-Friday: 9AM - 5PM<br />Saturday: 10AM - 2PM<br />Sunday:
+									Closed
+								</p>
+							</div>
+						</div>
+					</div>
+					<div class="contact-form hidden">
+						<div id="formStatus" class="form-status"></div>
+						<form id="contactForm">
+							<div class="form-group">
+								<label for="name">Your Name *</label>
+								<input type="text" id="name" class="form-control" required />
+							</div>
+							<div class="form-group">
+								<label for="email">Your Email *</label>
+								<input type="email" id="email" class="form-control" required />
+							</div>
+							<div class="form-group">
+								<label for="phone">Your Phone</label>
+								<input type="tel" id="phone" class="form-control" />
+							</div>
+							<div class="form-group">
+								<label for="subject">Subject *</label>
+								<input type="text" id="subject" class="form-control" required />
+							</div>
+							<div class="form-group">
+								<label for="message">Your Message *</label>
+								<textarea id="message" class="form-control" required></textarea>
+							</div>
+							<button type="submit" class="btn">Send Message</button>
+						</form>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- Map Section -->
+		<section class="map-section">
+			<div class="container">
+				<div class="section-title hidden">
+					<h2>Find Us Here</h2>
+					<p>Visit our office or get directions using the map below</p>
+				</div>
+				<div class="map-container hidden">
+					<iframe
+						src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d193595.15830869428!2d-74.11976397304613!3d40.69766374874431!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c24fa5d33f083b%3A0xc80b8f06e177fe62!2sNew%20York%2C%20NY%2C%20USA!5e0!3m2!1sen!2s!4v1689877217586!5m2!1sen!2s"
+						allowfullscreen=""
+						loading="lazy"
+					></iframe>
+				</div>
+			</div>
+		</section>
+
+		<!-- FAQ Section -->
+		<section class="faq">
+			<div class="container">
+				<div class="section-title hidden">
+					<h2>Frequently Asked Questions</h2>
+					<p>
+						Find quick answers to common questions about our services and
+						processes
+					</p>
+				</div>
+				<div class="accordion">
+					<div class="accordion-item hidden">
+						<div class="accordion-header">
+							<span>How quickly do you respond to inquiries?</span>
+							<i class="fas fa-chevron-down"></i>
+						</div>
+						<div class="accordion-content">
+							<p>
+								We typically respond to all inquiries within 24 hours during
+								business days. For urgent matters, we recommend calling our
+								office directly during business hours.
+							</p>
+						</div>
+					</div>
+					<div class="accordion-item hidden">
+						<div class="accordion-header">
+							<span>Do you offer free consultations?</span>
+							<i class="fas fa-chevron-down"></i>
+						</div>
+						<div class="accordion-content">
+							<p>
+								Yes, we offer a free 30-minute initial consultation to discuss
+								your needs and determine how we can best assist you. This can be
+								scheduled via phone or video call.
+							</p>
+						</div>
+					</div>
+					<div class="accordion-item hidden">
+						<div class="accordion-header">
+							<span>What are your payment options?</span>
+							<i class="fas fa-chevron-down"></i>
+						</div>
+						<div class="accordion-content">
+							<p>
+								We accept various payment methods including credit cards, bank
+								transfers, and online payment platforms. Payment plans can be
+								arranged for larger projects.
+							</p>
+						</div>
+					</div>
+					<div class="accordion-item hidden">
+						<div class="accordion-header">
+							<span>How do I schedule an appointment?</span>
+							<i class="fas fa-chevron-down"></i>
+						</div>
+						<div class="accordion-content">
+							<p>
+								You can schedule an appointment by calling our office, using the
+								contact form on this page, or emailing us directly. Our team
+								will confirm your appointment within 24 hours.
+							</p>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- Footer -->
+		<footer>
+			<div class="container">
+				<div class="footer-content">
+					<div class="footer-section hidden">
+						<h3>About Us</h3>
+						<p>
+							Innovation Tech provides reliable and trustworthy services to help
+							businesses succeed in today's competitive environment.
+						</p>
+						<div class="social-links">
+							<a href="#"><i class="fab fa-facebook-f"></i></a>
+							<a href="#"><i class="fab fa-twitter"></i></a>
+							<a href="#"><i class="fab fa-instagram"></i></a>
+							<a href="#"><i class="fab fa-linkedin-in"></i></a>
+						</div>
+					</div>
+					<div class="footer-section hidden">
+						<h3>Quick Links</h3>
+						<ul class="footer-links">
+							<li><a href="index.html">Home</a></li>
+							<li><a href="about.html">About</a></li>
+							<li><a href="services.html">Services</a></li>
+							<li><a href="contact.html" class="active">Contact</a></li>
+						</ul>
+					</div>
+					<div class="footer-section hidden">
+						<h3>Additional Pages</h3>
+						<ul class="footer-links">
+							<li><a href="privacy-policy.html">Privacy Policy</a></li>
+							<li><a href="refund-policy.html">Refund Policy</a></li>
+						</ul>
+					</div>
+					<div class="footer-section hidden">
+						<h3>Contact Info</h3>
+						<p><i class="fas fa-envelope"></i> info@innovationtech.online</p>
+						<p><i class="fas fa-phone"></i> +91 4564327895</p>
+						<p>
+							<i class="fas fa-map-marker-alt"></i> Mumbai- Ahmadabad Highway, beside Silver Miles Resort, Durves, Manor, Maharashtra 410403
+						</p>
+					</div>
+				</div>
+				<div class="footer-bottom hidden">
+					<p>&copy; 2023 Innovation Tech. All rights reserved.</p>
+				</div>
+			</div>
+		</footer>
+
+		<!-- JavaScript -->
+		<script>
+			// Mobile Menu Toggle
+			const hamburger = document.querySelector(".hamburger");
+			const navLinks = document.querySelector(".nav-links");
+
+			hamburger.addEventListener("click", () => {
+				hamburger.classList.toggle("active");
+				navLinks.classList.toggle("active");
+			});
+
+			document.querySelectorAll(".nav-links a").forEach((n) =>
+				n.addEventListener("click", () => {
+					hamburger.classList.remove("active");
+					navLinks.classList.remove("active");
+				})
+			);
+
+			// Scroll Animation
+			const observer = new IntersectionObserver((entries) => {
+				entries.forEach((entry) => {
+					if (entry.isIntersecting) {
+						entry.target.classList.add("show");
+					}
+				});
+			});
+
+			const hiddenElements = document.querySelectorAll(".hidden");
+			hiddenElements.forEach((el) => observer.observe(el));
+
+			// Form Submission
+			const contactForm = document.getElementById("contactForm");
+			const formStatus = document.getElementById("formStatus");
+
+			if (contactForm) {
+				contactForm.addEventListener("submit", function (e) {
+					e.preventDefault();
+
+					// Simple form validation
+					const name = document.getElementById("name").value;
+					const email = document.getElementById("email").value;
+					const subject = document.getElementById("subject").value;
+					const message = document.getElementById("message").value;
+
+					if (!name || !email || !subject || !message) {
+						formStatus.textContent = "Please fill in all required fields.";
+						formStatus.className = "form-status error";
+						return;
+					}
+
+					// Email validation
+					const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+					if (!emailPattern.test(email)) {
+						formStatus.textContent = "Please enter a valid email address.";
+						formStatus.className = "form-status error";
+						return;
+					}
+
+					// Simulate form submission success
+					formStatus.textContent =
+						"Thank you for your message! We will get back to you soon.";
+					formStatus.className = "form-status success";
+
+					// Reset form
+					setTimeout(() => {
+						contactForm.reset();
+						formStatus.className = "form-status";
+						formStatus.textContent = "";
+					}, 5000);
+				});
+			}
+
+			// FAQ Accordion
+			const accordionHeaders = document.querySelectorAll(".accordion-header");
+
+			accordionHeaders.forEach((header) => {
+				header.addEventListener("click", function () {
+					const item = this.parentNode;
+					const isActive = item.classList.contains("active");
+
+					// Close all items
+					document.querySelectorAll(".accordion-item").forEach((accItem) => {
+						accItem.classList.remove("active");
+					});
+
+					// Open clicked item if it wasn't already active
+					if (!isActive) {
+						item.classList.add("active");
+					}
+				});
+			});
+		</script>
+	</body>
+</html>
